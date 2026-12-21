@@ -2,6 +2,8 @@
 node_modules/
 
 # Build output
+.next/
+out/
 dist/
 *.local
 
@@ -9,6 +11,12 @@ dist/
 .env
 .env.*
 !.env.example
+
+# Downloaded source photographs (regenerate with `npm run images`)
+public/img/source/
+
+# Next.js generated types
+next-env.d.ts
 
 # Logs
 logs/
