@@ -1,3 +1,29 @@
-{"name":"nexride","private":true,"type":"module","scripts":{"dev":"vite","build":"vite build"},
-"dependencies":{"react":"18.3.1","react-dom":"18.3.1","react-router-dom":"6.28.0"},
-"devDependencies":{"vite":"5.4.11","@vitejs/plugin-react":"4.3.4","tailwindcss":"3.4.17","postcss":"8.4.49","autoprefixer":"10.4.20"}}
+{
+  "name": "nexride",
+  "private": true,
+  "type": "module",
+  "description": "NEXRIDE EV — premium electric bikes storefront (React + Vite + PHP + MySQL).",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "api": "php -S 127.0.0.1:8000 -t .",
+    "dev:full": "concurrently -k -n web,api -c cyan,green \"npm:dev\" \"npm:api\""
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-router-dom": "7.18.8"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "6.3.1",
+    "autoprefixer": "10.7.1",
+    "concurrently": "10.1.0",
+    "postcss": "8.5.35",
+    "tailwindcss": "3.4.19",
+    "vite": "8.4.5"
+  }
+}

@@ -5,6 +5,7 @@ import './index.css'
 
 const api=async(r,body)=>{const res=await fetch('/api/index.php?r='+r,body?{method:'POST',headers:{'Content-Type':'application/json','X-Requested-With':'fetch'},body:JSON.stringify(body)}:{});const d=await res.json().catch(()=>({error:'Server unavailable. Try again.'}));if(!res.ok)throw d;return d}
 const inr=n=>'₹'+Number(n).toLocaleString('en-IN')
+const todayISO=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())}
 const Ctx=createContext()
 const useStore=(k)=>{const[v,set]=useState(()=>{try{return JSON.parse(localStorage[k])}catch{return[]}});useEffect(()=>{localStorage[k]=JSON.stringify(v)},[v]);return[v,set]}
 const toggle=(a,id,max=99)=>a.includes(id)?a.filter(x=>x!==id):a.length<max?[...a,id]:a
@@ -14,7 +15,7 @@ function Form({fields,submit,label}){
  const rules={email:[/^\S+@\S+\.\S+$/,'Enter a valid email'],mobile:[/^[6-9]\d{9}$/,'Enter a 10-digit Indian mobile number'],pin:[/^[1-9]\d{5}$/,'Enter a 6-digit PIN code'],password:[/^(?=.*[A-Za-z])(?=.*\d).{8,}$/,'Use 8+ characters with letters and numbers']}
  const send=async e=>{e.preventDefault();const x={};fields.forEach(([n])=>{const s=(v[n]||'').trim();if(!s)x[n]='Required';else if(rules[n]&&!rules[n][0].test(s))x[n]=rules[n][1]});setErr(x);setMsg('');if(Object.keys(x).length)return
   setBusy(true);try{setMsg(await submit(v))}catch(d){setErr(d.errors||{});setMsg(d.error||'Check the highlighted fields.')}setBusy(false)}
- return <form noValidate onSubmit={send} className="grid gap-3 max-w-lg">{fields.map(([n,l,t='text'])=><label key={n} className="text-sm text-muted">{l}<input className={'field text-white mt-1 '+(err[n]?'!border-red-400':'')} type={t} min={t==='date'?new Date().toLocaleDateString('en-CA'):undefined} value={v[n]||''} onChange={e=>setV({...v,[n]:e.target.value})}/>{err[n]&&<span className="text-red-400">{err[n]}</span>}</label>)}<button className="btn" disabled={busy}>{busy?'Please wait…':label}</button>{msg&&<p role="status">{msg}</p>}</form>
+ return <form noValidate onSubmit={send} className="grid gap-3 max-w-lg">{fields.map(([n,l,t='text'])=><label key={n} className="text-sm text-muted">{l}<input className={'field text-white mt-1 '+(err[n]?'!border-red-400':'')} type={t} min={t==='date'?todayISO():undefined} value={v[n]||''} onChange={e=>setV({...v,[n]:e.target.value})}/>{err[n]&&<span className="text-red-400">{err[n]}</span>}</label>)}<button className="btn" disabled={busy}>{busy?'Please wait…':label}</button>{msg&&<p role="status">{msg}</p>}</form>
 }
 const contact=[['name','Full name'],['email','Email','email'],['mobile','Mobile number','tel']]
 const Page=({title,children})=><section className="mx-auto max-w-6xl p-4 py-8"><h1 className="mb-6 text-3xl font-extrabold italic">{title}</h1>{children}</section>
