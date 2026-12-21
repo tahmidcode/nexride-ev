@@ -64,7 +64,7 @@ export default function CartClient() {
       <section className="relative overflow-hidden pb-24 pt-32 md:pt-40">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
           <div className="mask-fade-b absolute inset-0 grid-lines opacity-40" />
-          <div className="absolute left-1/2 top-24 h-96 w-[36rem] -translate-x-1/2 rounded-full bg-lime/10 blur-[130px]" />
+          <div className="absolute left-1/2 top-24 h-96 w-[36rem] max-w-[100vw] -translate-x-1/2 rounded-full bg-lime/10 blur-[130px]" />
         </div>
 
         <div className="container-x">

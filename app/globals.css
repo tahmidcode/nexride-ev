@@ -13,12 +13,17 @@
   html {
     -webkit-tap-highlight-color: transparent;
     scrollbar-color: #293536 #0a1113;
+    /* Guard against decorative glows/transforms widening the mobile layout viewport.
+       `clip` is used where supported so it never creates a scroll container. */
+    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   body {
     @apply bg-ink font-sans text-white antialiased;
     text-rendering: optimizeLegibility;
     overflow-x: hidden;
+    overflow-x: clip;
   }
 
   ::selection {

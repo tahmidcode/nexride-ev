@@ -8,7 +8,7 @@ export default function NotFound() {
     <section className="relative isolate flex min-h-[80svh] items-center overflow-hidden pb-24 pt-36">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         <div className="mask-fade-b absolute inset-0 grid-lines opacity-50" />
-        <div className="absolute left-1/2 top-1/3 h-[28rem] w-[28rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-lime/10 blur-[130px]" />
+        <div className="absolute left-1/2 top-1/3 h-[28rem] w-[28rem] max-w-[100vw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-lime/10 blur-[130px]" />
       </div>
 
       <div className="container-x text-center">

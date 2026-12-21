@@ -36,7 +36,7 @@ export default function Collection() {
     <section id="collection" className="section-pad relative scroll-mt-24">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-0 -z-10 h-[26rem] w-[46rem] -translate-x-1/2 rounded-full bg-lime/[0.05] blur-[130px]"
+        className="pointer-events-none absolute left-1/2 top-0 -z-10 h-[26rem] w-[46rem] max-w-[100vw] -translate-x-1/2 rounded-full bg-lime/[0.05] blur-[130px]"
       />
 
       <div className="container-x">

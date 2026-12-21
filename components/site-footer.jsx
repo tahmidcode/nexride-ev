@@ -79,7 +79,7 @@ export default function SiteFooter() {
     <footer className="relative overflow-hidden border-t border-white/[0.07] bg-ink-deep">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-48 left-1/2 h-96 w-[48rem] -translate-x-1/2 rounded-full bg-lime/[0.08] blur-[130px]"
+        className="pointer-events-none absolute -top-48 left-1/2 h-96 w-[48rem] max-w-[100vw] -translate-x-1/2 rounded-full bg-lime/[0.08] blur-[130px]"
       />
 
       <div className="container-x relative pb-10 pt-16 md:pb-14 md:pt-20">
